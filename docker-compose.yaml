@@ -1,0 +1,15 @@
+services:
+  playground:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      - PLAYGROUND_LLM_PROVIDER=${PLAYGROUND_LLM_PROVIDER:-anthropic-vertex}
+      - PLAYGROUND_LLM_MODEL=${PLAYGROUND_LLM_MODEL:-claude-sonnet-4@20250514}
+      - PLAYGROUND_OPENAI_API_KEY=${PLAYGROUND_OPENAI_API_KEY:-}
+      - PLAYGROUND_ANTHROPIC_API_KEY=${PLAYGROUND_ANTHROPIC_API_KEY:-}
+      - PLAYGROUND_GOOGLE_CLOUD_PROJECT=${PLAYGROUND_GOOGLE_CLOUD_PROJECT:-}
+      - PLAYGROUND_GOOGLE_CLOUD_REGION=${PLAYGROUND_GOOGLE_CLOUD_REGION:-us-east5}
+      - GOOGLE_APPLICATION_CREDENTIALS=/tmp/gcp-creds.json
+    volumes:
+      - ${HOME}/.config/gcloud/application_default_credentials.json:/tmp/gcp-creds.json:ro
